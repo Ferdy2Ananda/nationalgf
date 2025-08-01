@@ -1,0 +1,473 @@
+:root {
+  --kuromi-pink: #ff69b4;
+  --kuromi-dark-pink: #ff1493;
+  --kuromi-purple: #8a2be2;
+  --kuromi-dark: #1a1a2e;
+  --kuromi-blue: #16213e;
+  --kuromi-accent: #0f3460;
+  --text-light: #f0f0f0;
+  --text-muted: #e0e0e0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(
+    135deg,
+    var(--kuromi-dark) 0%,
+    var(--kuromi-blue) 50%,
+    var(--kuromi-accent) 100%
+  );
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  color: var(--text-light);
+  /* overflow: hidden;  Ini bisa dihilangkan, karena JS yang akan mengontrol overflow saat modal aktif */
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+.star:nth-child(odd) {
+  animation-delay: 1s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.main-container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    var(--kuromi-pink),
+    var(--kuromi-dark-pink),
+    #dc143c
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: fadeInDown 1s ease-out;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-weight: 400;
+  animation: fadeInDown 1s ease-out 0.3s both;
+}
+
+.kuromi-section {
+  animation: bounce 2s infinite;
+}
+
+.kuromi-icon {
+  font-size: 6rem;
+  color: var(--kuromi-pink);
+  filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.5));
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+  60% {
+    transform: translateY(-10px);
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  border: 2px solid rgba(255, 105, 180, 0.3);
+  box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+  animation: fadeInUp 1s ease-out;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+}
+
+.photo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.photo-frame {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 4px solid var(--kuromi-pink);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+  background: rgba(255, 105, 180, 0.1);
+}
+
+.photo-frame:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.7);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.heart-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.heart-icon {
+  font-size: 2rem;
+  animation: heartbeat 1.5s infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.7));
+}
+
+.heart-icon:nth-child(2) {
+  animation-delay: 0.3s;
+  color: var(--kuromi-purple);
+}
+.heart-icon:nth-child(3) {
+  animation-delay: 0.6s;
+  color: var(--kuromi-pink);
+}
+.heart-icon:nth-child(4) {
+  animation-delay: 0.9s;
+  color: var(--kuromi-purple);
+}
+.heart-icon:nth-child(5) {
+  animation-delay: 1.2s;
+  color: var(--kuromi-pink);
+}
+
+@keyframes heartbeat {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+}
+
+.love-letter-btn {
+  background: linear-gradient(
+    135deg,
+    var(--kuromi-pink),
+    var(--kuromi-dark-pink)
+  );
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.love-letter-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+  background: linear-gradient(135deg, var(--kuromi-dark-pink), #dc143c);
+  color: white;
+}
+
+.love-letter-btn:active {
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.feature-card {
+  background: rgba(255, 105, 180, 0.1);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease-out;
+  animation-fill-mode: both;
+  height: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+  background: rgba(255, 105, 180, 0.2);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  color: var(--kuromi-pink);
+  margin-bottom: 1rem;
+}
+
+.feature-title {
+  color: var(--kuromi-pink);
+  font-weight: 600;
+}
+
+.feature-text {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  color: var(--kuromi-pink);
+  font-size: 20px;
+  animation: float 6s infinite linear;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Love Letter Modal */
+.love-letter-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  /* display: flex; */ /* Hapus ini agar modal tersembunyi secara default */
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.love-letter-modal.active {
+  opacity: 1;
+  visibility: visible;
+  display: flex; /* Ditambahkan saat kelas 'active' */
+}
+
+.love-letter-content {
+  background: linear-gradient(135deg, #fff 0%, #faf0e6 100%);
+  border-radius: 20px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto; /* Ini sudah ada, biarkan */
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 3px solid var(--kuromi-pink);
+  animation: letterOpen 0.5s ease-out;
+  color: #333; /* Warna teks di dalam modal content */
+
+  /* --- Tambahkan kode ini untuk menyembunyikan scrollbar --- */
+  /* Untuk WebKit (Chrome, Safari) */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  /* Untuk Firefox */
+  scrollbar-width: none; /* Menyembunyikan scrollbar di Firefox */
+}
+
+@keyframes letterOpen {
+  0% {
+    transform: scale(0.8) rotateY(-15deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotateY(0);
+    opacity: 1;
+  }
+}
+
+.letter-close {
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: var(--kuromi-pink);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.letter-close:hover {
+  color: var(--kuromi-dark-pink);
+  transform: rotate(90deg);
+}
+
+.letter-header {
+  border-bottom: 2px solid var(--kuromi-pink);
+}
+
+.letter-title {
+  color: var(--kuromi-dark-pink);
+  font-weight: 700;
+}
+
+.letter-date {
+  color: #666;
+  font-style: italic;
+}
+
+.letter-body {
+  font-family: "Poppins", sans-serif;
+  color: #333; /* Pastikan warna teks ini jelas di latar belakang modal */
+  line-height: 1.8;
+}
+
+.letter-paragraph {
+  text-indent: 30px;
+  /* Jika ada masalah warna teks di dalam modal, coba tambahkan !important */
+  /* color: #333 !important; */
+}
+
+.letter-signature {
+  border-top: 1px solid var(--kuromi-pink);
+}
+
+.signature-text {
+  font-family: "Dancing Script", cursive; /* Untuk tanda tangan */
+  font-weight: 700; /* Atau 400, coba mana yang lebih cocok */
+  font-size: 1.8rem;
+  color: var(--kuromi-dark-pink);
+  font-weight: 600;
+}
+
+/* Sparkle animation (dari script.js, tapi bisa di sini juga) */
+@keyframes sparkleAnim {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Delay animations for feature cards */
+.feature-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.feature-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.feature-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.feature-card:nth-child(4) {
+  animation-delay: 0.8s;
+}
